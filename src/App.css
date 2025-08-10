@@ -1,38 +1,114 @@
-.App {
-  text-align: center;
+.navbar-custom {
+  background-color: transparent !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.navbar-custom .nav-link,
+.navbar-custom .navbar-brand {
+  color: #fff !important; /* ให้เป็นสีขาวบนภาพ */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.navbar-custom .navbar-text {
+  color: #000000 !important;
+}
+.btn-submit {
+  background: #fff;
+  color: #000;
+  border-radius: 50px;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 0.38rem 0.9rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.navbar-custom .navbar-toggler {
+  border-color: rgba(255,255,255,0.5) !important;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.navbar-custom .navbar-toggler-icon {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  background-image: url('/images/background_1.png');
+  background-size: cover;
+  background-position: center;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.hero-content span {
+  padding: 5px 10px;
+  transition: color 0.3s, border-bottom 0.3s;
+}
+.hero-content span:hover {
+  color: blue;
+}
+.hero-content span.selected {
+  border-bottom: 2px solid blue;
+  color: blue;
+  font-weight: bold;
+}
+.search-wrapper {
+  max-width: 900px;
+  margin: auto;
+}
+.category-btn {
+  color: white !important;   
+  border-color: white !important; 
+}
+.category-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2); 
+  color: white !important;
 }
 
-.App-link {
-  color: #61dafb;
+/* พื้นหลังทั้งหน้า */
+.App {
+  background-color: #f5f6fa;
+  min-height: 100vh;
+  padding: 0; /* เอา padding ออกเพื่อให้ section-container เต็ม */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.section-container {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: 40px;
+  border-radius: 50px 50px 0 0; /* มนเฉพาะขอบบน */
+  margin-top: -80px; /* ลอยขึ้นมาทับ Hero */
+  width: 100%;
+}
+
+
+/* Card ขอบมน 20px */
+.custom-card {
+  border-radius: 20px !important;
+  overflow: hidden; 
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* รูปใน Card ให้โค้งตามมุมบน */
+.custom-card img {
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
 }

@@ -1,0 +1,32 @@
+.hero-section {
+  position: relative;
+  height: 100vh;
+  background-image: url('/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;     /* จัดตรงกลางแนวตั้ง */
+  justify-content: center; /* จัดตรงกลางแนวนอน */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-content {
+  text-align: center;
+}
+.hero-content p {
+  margin-bottom: 10px;
+}
+
+.hero-content h1 {
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
