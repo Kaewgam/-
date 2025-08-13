@@ -3,14 +3,23 @@ import { Nav, Navbar, Container, Badge } from "react-bootstrap";
 import { CartFill } from "react-bootstrap-icons";
 import CartPreview from "./CartPreview";
 
-export default function NavbarComp({ cart, cartCount,onAddToCart, onRemoveFromCart }) {
+export default function NavbarComp({ cart, cartCount, onAddToCart, onRemoveFromCart, onReset }) {
   const [showCart, setShowCart] = useState(false);
 
   return (
     <>
       <Navbar expand="lg" className="navbar-custom">
         <Container>
-          <Navbar.Brand href="#home" className="fw-bold">
+          <Navbar.Brand
+            href="#"
+            className="fw-bold"
+            style={{ cursor: "pointer" }}
+            onClick={e => {
+              e.preventDefault();
+              window.location.hash = ""; // ลบ hash ออกจาก URL
+              onReset();
+            }}
+          >
             BOXCARS
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />

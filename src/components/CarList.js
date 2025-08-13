@@ -95,8 +95,25 @@ const cars = [
   },
 ];
 
-function CarList({ onAddToCart, onRemoveFromCart, cart }) {
+function CarList({ filter, onAddToCart, onRemoveFromCart, cart }) {
   const scrollRef = useRef(null);
+
+  // ✅ กรอง cars ตาม filter ที่ได้จาก HeroSection ผ่าน App.js
+  const filteredCars = cars.filter((car) => {
+    let match = true;
+
+    if (filter.make && filter.make !== "Any Makes") {
+      match = car.title.toLowerCase().includes(filter.make.toLowerCase());
+    }
+
+    if (match && filter.price && filter.price !== "All Prices") {
+      const [min, max] = filter.price.replace(/\$|,/g, "").split(" - ").map(Number);
+      const carPrice = Number(car.price.replace(/\$|,/g, ""));
+      match = carPrice >= min && carPrice <= max;
+    }
+
+    return match;
+  });
 
   const scrollLeft = () => {
     scrollRef.current.scrollBy({ left: -300, behavior: "smooth" });
@@ -125,16 +142,20 @@ function CarList({ onAddToCart, onRemoveFromCart, cart }) {
         className="d-flex overflow-auto car-scroll px-3"
         style={{ scrollBehavior: "smooth" }}
       >
-        {cars.map((car) => (
+        {filteredCars.map((car) => (
           <div key={car.id} className="me-3" style={{ minWidth: "300px" }}>
             <CarCard
               car={car}
-              cart={cart} // ✅ ส่ง cart ไปให้ CarCard
+              cart={cart}
               onAddToCart={onAddToCart}
               onRemoveFromCart={onRemoveFromCart}
             />
           </div>
         ))}
+
+        {filteredCars.length === 0 && (
+          <p className="text-muted px-3">No cars found</p>
+        )}
       </div>
     </div>
   );

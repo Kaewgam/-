@@ -29,11 +29,21 @@ function CarCard({ car, cart, onAddToCart, onRemoveFromCart }) {
       <Card.Body>
         <Card.Title>{car.title}</Card.Title>
         <Card.Text>{car.desc}</Card.Text>
-        <ul className="list-unstyled small text-muted mb-3">
-          <li>📍 {car.miles}</li>
-          <li>⛽ {car.fuel}</li>
-          <li>⚙ {car.gear}</li>
-        </ul>
+        <ul className="list-unstyled small mb-3">
+  <li className="d-flex align-items-center mb-1">
+    <i className="bi bi-geo-alt text-primary me-2" style={{ fontSize: "1.2rem" }}></i>
+    <span>{car.miles}</span>
+  </li>
+  <li className="d-flex align-items-center mb-1">
+    <i className="bi bi-fuel-pump text-warning me-2" style={{ fontSize: "1.2rem" }}></i>
+    <span>{car.fuel}</span>
+  </li>
+  <li className="d-flex align-items-center">
+    <i className="bi bi-gear text-secondary me-2" style={{ fontSize: "1.2rem" }}></i>
+    <span>{car.gear}</span>
+  </li>
+</ul>
+
         <h5 className="fw-bold">{car.price}</h5>
 
         <CategoryButton
